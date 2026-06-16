@@ -286,19 +286,22 @@ body {
   animation: pop-in 0.5s var(--ease) both;
 }
 .ring-btn:hover { background: rgba(255, 255, 255, 0.34); }
-.ring-btn .glyph {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(28, 20, 48, 0.45);
-  transition: background 0.35s var(--ease), transform 0.35s var(--ease);
+.ring-btn .blabel {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1b1430;
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
 }
+.ring-btn.v .blabel { transform: rotate(-90deg); }     /* left: reads bottom→top */
+.ring-btn.v.right .blabel { transform: rotate(90deg); } /* right: reads top→bottom */
 .ring-btn.is-active {
   background: rgba(255, 255, 255, 0.92);
   border-color: #ffffff;
   box-shadow: 0 16px 34px -14px rgba(40, 24, 60, 0.55);
 }
-.ring-btn.is-active .glyph { background: var(--accent); transform: scale(1.15); }
+.ring-btn.is-active .blabel { color: #15171c; font-weight: 700; }
 
 /* corner ribbons (SVG) */
 .corner-svg {
@@ -317,6 +320,19 @@ body {
 }
 .corner-rib:hover { stroke: rgba(255, 255, 255, 0.36); }
 .corner-rib.is-active { stroke: rgba(255, 255, 255, 0.92); }
+
+.corner-label {
+  fill: #1b1430;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-anchor: middle;          /* centred along the ribbon */
+  dominant-baseline: central;   /* centred across the ribbon thickness */
+  cursor: pointer;
+}
+.corner-rib.is-active + .corner-label,
+.corner-label.is-active { font-weight: 700; }
 
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.9); }
