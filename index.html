@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aperture — Interface</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="viewport">
+    <!-- The floating glass tabs live in this layer, contouring the central card -->
+    <div class="stage" id="stage">
+      <!-- Central content card -->
+      <section class="panel" id="panel" data-theme="light">
+        <header class="panel-bar">
+          <div class="brand" id="brand">
+            <span class="brand-mark" id="brandMark"></span>
+            <span class="brand-name" id="brandName">Hawaiian Airlines</span>
+          </div>
+          <nav class="controls">
+            <button class="ctrl ctrl-icon" id="btnSearch" aria-label="Buscar">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <button class="ctrl ctrl-menu" id="btnMenu">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+              <span>Menu</span>
+            </button>
+            <button class="ctrl ctrl-icon ctrl-avatar" id="btnUser" aria-label="Conta">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+            </button>
+          </nav>
+        </header>
+
+        <div class="panel-content" id="panelContent">
+          <!-- Site content injected here -->
+        </div>
+      </section>
+
+      <!-- Tabs (edge pills + curved active tab) injected by JS -->
+      <div class="tabs-layer" id="tabsLayer"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
