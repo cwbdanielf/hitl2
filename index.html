@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- dynamic background carousel (Vortex transition) -->
+  <div class="bg-base" id="bgBase"></div>
+  <div class="bg-fx" id="bgFx" aria-hidden="true"></div>
+
   <main class="viewport">
     <!-- The floating glass tabs live in this layer, contouring the central card -->
     <div class="stage" id="stage">
@@ -45,5 +49,6 @@
   </main>
 
   <script src="app.js"></script>
+  <script src="carousel.js"></script>
 </body>
 </html>

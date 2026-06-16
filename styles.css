@@ -27,10 +27,36 @@ html, body { margin: 0; height: 100%; }
 body {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #c9a8b4 url("aperture.jpg") center / cover no-repeat;
+  background: #2a2540;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow: hidden;
+}
+
+/* ----------------------------------------------------------- */
+/* Dynamic background carousel + Vortex transition             */
+/* ----------------------------------------------------------- */
+.bg-base {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-size: 100% 100%;     /* matches the tile slices exactly */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-tile {
+  position: absolute;
+  background-repeat: no-repeat;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+  transform-origin: center center;
 }
 
 .viewport {
