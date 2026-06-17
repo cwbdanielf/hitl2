@@ -306,28 +306,30 @@ body {
   backdrop-filter: blur(6px) saturate(125%);
   box-shadow: 0 6px 16px -12px rgba(40, 24, 60, 0.35);
   cursor: pointer;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* straight tab labels are centred */
+  padding: 0 20px;
   transition: background 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.35s var(--ease), transform 0.25s var(--ease);
   animation: pop-in 0.5s var(--ease) both;
 }
 .ring-btn:hover { background: rgba(255, 255, 255, 0.34); }
 .ring-btn .blabel {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: #1b1430;
   white-space: nowrap;
   transition: color 0.35s var(--ease);
 }
-.ring-btn.v .blabel { transform: rotate(-90deg); }     /* left: reads bottom→top */
+.ring-btn.v .blabel { transform: rotate(-90deg); transform-origin: center; }     /* left: reads bottom→top */
 .ring-btn.v.right .blabel { transform: rotate(90deg); } /* right: reads top→bottom */
 .ring-btn.is-active {
   background: rgba(255, 255, 255, 0.92);
   border-color: #ffffff;
   box-shadow: 0 16px 34px -14px rgba(40, 24, 60, 0.55);
 }
-.ring-btn.is-active .blabel { color: #15171c; font-weight: 700; }
+.ring-btn.is-active .blabel { color: #15171c; font-weight: 500; }
 
 /* corner ribbons (SVG) */
 .corner-svg {
@@ -335,30 +337,36 @@ body {
   overflow: visible;
   pointer-events: none;
 }
+/* corner ribbons mirror the straight glass buttons exactly:
+   a closed outline shape with a translucent body fill + a thin bright rim */
+.corner-anchor { fill: none; stroke: none; pointer-events: none; }
+
 .corner-rib {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 42;
-  stroke-linecap: round;
+  fill: rgba(255, 255, 255, 0.08);     /* == .ring-btn background */
+  stroke: rgba(255, 255, 255, 0.45);   /* == .ring-btn border */
+  stroke-width: 1.4;
   cursor: pointer;
-  pointer-events: stroke;
-  transition: stroke 0.4s var(--ease);
+  pointer-events: auto;                /* re-enable clicks (parent svg is none) */
+  transition: fill 0.4s var(--ease), stroke 0.4s var(--ease);
 }
-.corner-rib:hover { stroke: rgba(255, 255, 255, 0.36); }
-.corner-rib.is-active { stroke: rgba(255, 255, 255, 0.92); }
+.corner-rib:hover { fill: rgba(255, 255, 255, 0.34); }   /* == .ring-btn:hover */
+.corner-rib.is-active {                                   /* == .ring-btn.is-active */
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: #ffffff;
+}
 
 .corner-label {
   fill: #1b1430;
   font-family: "Inter", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
   text-anchor: middle;          /* centred along the ribbon */
   dominant-baseline: central;   /* centred across the ribbon thickness */
   cursor: pointer;
 }
 .corner-rib.is-active + .corner-label,
-.corner-label.is-active { font-weight: 700; }
+.corner-label.is-active { font-weight: 500; }   /* == .ring-btn.is-active label */
 
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.9); }
