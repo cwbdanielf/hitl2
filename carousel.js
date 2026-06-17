@@ -58,8 +58,9 @@ function vortexTo(src) {
   const vy = vh / 2;
 
   // grid of tiles (square-ish), sized so they assemble into the viewport
-  const cols = 9;
-  const rows = 6;
+  // denser grid → each tile ~30% smaller, more particles on screen
+  const cols = 13;
+  const rows = 9;
   const tw = vw / cols;
   const th = vh / rows;
   const sizeCss = `${vw}px ${vh}px`;
@@ -96,14 +97,15 @@ function vortexTo(src) {
       const dy = Math.sin(swirl) * push;
 
       // stagger: outer tiles + angular sweep create the rotating vortex wave
-      const delay = (dist / maxDist) * 440 + ((ang + Math.PI) / (2 * Math.PI)) * 360;
+      // (timings scaled ×0.75 → transition is 25% faster)
+      const delay = (dist / maxDist) * 330 + ((ang + Math.PI) / (2 * Math.PI)) * 270;
 
       tiles.push({ tile, dx, dy, delay });
     }
   }
   bgFx.appendChild(frag);
 
-  const DUR = 950;
+  const DUR = 713;   // 950 × 0.75 → 25% faster
   let endMax = 0;
   tiles.forEach(({ tile, dx, dy, delay }) => {
     endMax = Math.max(endMax, delay + DUR);
