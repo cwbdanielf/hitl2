@@ -395,6 +395,140 @@ body {
 .step h3 { margin: 0; font-size: 15.5px; }
 .step p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
 
+/* ----------------------------------------------------------- */
+/* Bento grid (Rotina no automático)                           */
+/* ----------------------------------------------------------- */
+
+.bento-view { padding-top: 4px; }
+
+.bento {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.b-card {
+  background: #fff;
+  border: 1px solid var(--panel-line);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+.b-card h3 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+.b-card p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+
+.b-ico { color: var(--accent); flex: none; }
+
+/* intro: 2×2, transparent — the panel itself is the backdrop */
+.b-intro {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: transparent;
+  border: none;
+  padding: 6px 10px 6px 0;
+  gap: 10px;
+  justify-content: center;
+}
+.b-intro .display.sm { max-width: 15ch; }
+
+/* full-width transparent header strip (planos) */
+.b-head {
+  grid-column: 1 / -1;
+  background: transparent;
+  border: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 10px 0 0;
+}
+.b-head .display.sm { max-width: none; }
+.b-head .g-text { max-width: 34ch; text-align: right; }
+
+/* wide tile: icon beside text */
+.b-wide {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+.b-rows2 { grid-row: span 2; }
+
+/* flow strip: the method in one line */
+.b-flow {
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.f-step {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(122, 46, 192, 0.08);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.f-step.f-you { background: var(--accent); color: #fff; }
+.f-arrow { color: var(--ink-faint); font-weight: 600; }
+
+/* pain tiles (✕) */
+.b-pain { gap: 8px; }
+.b-pain p { color: var(--ink-soft); }
+.b-pain p strong { color: var(--ink); }
+.b-mark { color: #b4413d; font-weight: 800; font-size: 16px; line-height: 1; }
+.b-pain.b-wide { flex-direction: row; align-items: center; gap: 14px; }
+
+/* stat tile: one big number, one line of context */
+.b-stat { gap: 4px; }
+.b-stat .big {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  line-height: 1;
+}
+.b-stat.b-wide { flex-direction: row; align-items: center; gap: 18px; }
+.b-stat.b-wide .big { flex: none; }
+
+/* plan tiles (tall) */
+.b-plan { justify-content: flex-start; padding-top: 24px; gap: 8px; }
+.b-plan .tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.b-plan h3 { font-size: 19px; }
+
+/* accent tile with the CTA */
+.b-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  flex-direction: column;   /* wins over .b-wide's row layout */
+  align-items: flex-start;
+  gap: 8px;
+}
+.b-mail { color: rgba(255, 255, 255, 0.85); font-size: 13.5px; text-decoration: underline; }
+.b-mail:hover { color: #fff; }
+.b-accent h3 { color: #fff; }
+.b-accent p { color: rgba(255, 255, 255, 0.82); }
+.b-accent .btn { margin-top: 4px; padding: 10px 20px; font-size: 14px; }
+.btn-light { background: #fff; color: var(--accent); border: 1.6px solid #fff; }
+.btn-light:hover { filter: brightness(0.96); }
+
 /* generic placeholder view */
 .view.generic { align-items: center; justify-content: center; text-align: center; }
 .generic .display { max-width: none; margin-top: 12px; }

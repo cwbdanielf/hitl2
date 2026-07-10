@@ -38,6 +38,22 @@ const brandMark = document.getElementById("brandMark");
    do anel; o botão em destaque (canto sup. direito) é o Início. */
 
 const WHATS = "https://wa.me/5541999999999";
+
+/* inline icons (stroke = currentColor) for the bento cards */
+const ICONS = {
+  bell: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>`,
+  doc: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+  cal: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`,
+  map: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>`,
+  coin: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-.9-1.4-1.5-2.5-1.5-1.7 0-3 1-3 2.3 0 2.9 6 1.5 6 4.4 0 1.3-1.3 2.3-3 2.3-1.1 0-2-.6-2.5-1.5"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>`,
+  eye: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  chat: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+  person: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/><polyline points="16 11 18 13 22 9"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  swap: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+  spark: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>`,
+  tagIco: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>`,
+};
 const waBtn = (txt) => `<a class="btn btn-primary" href="${WHATS}" target="_blank" rel="noopener">${txt}</a>`;
 const gotoBtn = (id, txt, cls = "btn-primary") => `<button class="btn ${cls}" data-goto="${id}">${txt}</button>`;
 
@@ -55,8 +71,8 @@ const SECTIONS = {
         </div>
         <div class="quick-actions">
           <a data-goto="l0" href="#">Aconteceu com você?</a>
-          <a data-goto="t0" href="#">Como a gente trabalha</a>
-          <a data-goto="t1" href="#">Planos e contato</a>
+          <a data-goto="c-tr" href="#">Como a gente trabalha</a>
+          <a data-goto="r0" href="#">Planos e contato</a>
         </div>
         <div class="cta-row">
           ${gotoBtn("b0", "Fazer meu diagnóstico")}
@@ -66,160 +82,376 @@ const SECTIONS = {
     </div>`,
   },
 
-  /* 2 · Isso já aconteceu com você? */
+  /* 2 · Isso já aconteceu com você? — bento */
   "l0": {
     label: "Aconteceu com você?",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Isso já aconteceu com você?</div>
-      <h2 class="display sm">IA sozinha faz bobagem. Em qualquer negócio.</h2>
-      <ul class="pain-list">
-        <li>O chatbot respondeu <strong>errado para um cliente</strong> — e você ficou sabendo tarde demais.</li>
-        <li>Aquela assinatura de IA que <strong>ninguém usa</strong> desde a segunda semana, mas segue sendo cobrada.</li>
-        <li>A conta em dólar que <strong>veio maior do que o esperado</strong>, sem você saber o porquê.</li>
-        <li>A ferramenta que você testou com empolgação e <strong>abandonou</strong> porque não encaixou na rotina.</li>
-      </ul>
-      <p class="turn">O problema não é a IA. <strong>É deixar ela sozinha.</strong></p>
-      <div class="cta-row">${gotoBtn("b0", "Quero um diagnóstico")}</div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">Isso já aconteceu com você?</div>
+          <h2 class="display sm">IA sozinha faz bobagem. Em qualquer negócio.</h2>
+          <p class="g-text">Quatro histórias que todo dono de negócio conhece.</p>
+        </div>
+        <div class="b-card b-pain">
+          <span class="b-mark">✕</span>
+          <p>O chatbot respondeu <strong>errado para um cliente</strong> — e você soube tarde demais.</p>
+        </div>
+        <div class="b-card b-pain">
+          <span class="b-mark">✕</span>
+          <p>A assinatura de IA que <strong>ninguém usa</strong> desde a segunda semana.</p>
+        </div>
+        <div class="b-card b-pain b-wide">
+          <span class="b-mark">✕</span>
+          <p>A conta em dólar que <strong>veio maior do que o esperado</strong> — e você sem saber o porquê.</p>
+        </div>
+        <div class="b-card b-pain b-wide">
+          <span class="b-mark">✕</span>
+          <p>A ferramenta que você testou com empolgação e <strong>abandonou</strong> porque não encaixou na rotina.</p>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>O problema não é a IA. É deixar ela sozinha.</h3>
+          ${gotoBtn("b0", "Quero um diagnóstico", "btn-light")}
+        </div>
+      </div>
     </div>`,
   },
 
-  /* 3 · Diagnóstico — porta de entrada */
+  /* 3 · Diagnóstico — bento */
   "b0": {
     label: "Diagnóstico de IA",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Por onde começar</div>
-      <h2 class="display sm">Diagnóstico de IA para o seu negócio</h2>
-      <p class="g-text">Preço fechado, prazo curto, resposta em linguagem simples. Você recebe:</p>
-      <div class="card-grid">
-        <div class="card"><h3>O que vale automatizar</h3><p>E o que não vale — no seu negócio, não no do vizinho.</p></div>
-        <div class="card"><h3>Quanto custa por mês</h3><p>Em reais, sem letra miúda nem conversão surpresa.</p></div>
-        <div class="card"><h3>O que sua equipe já usa</h3><p>Um mapa das IAs que o time usa por conta própria.</p></div>
-        <div class="card"><h3>O que você já paga sem saber</h3><p>A IA embutida nos programas que a empresa já assina.</p></div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">Por onde começar</div>
+          <h2 class="display sm">Diagnóstico de IA para o seu negócio</h2>
+          <p class="g-text">Preço fechado, prazo curto, resposta em <strong>linguagem simples</strong>. Você recebe:</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.map}</span>
+          <h3>O que vale automatizar</h3>
+          <p>E o que não vale — no seu negócio, não no do vizinho.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.coin}</span>
+          <h3>Quanto custa por mês</h3>
+          <p>Em reais, sem letra miúda nem conversão surpresa.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.eye}</span>
+          <div>
+            <h3>O que você já usa (e já paga)</h3>
+            <p>Mapa das IAs que o time usa por conta própria — e das embutidas nos programas que a empresa já assina.</p>
+          </div>
+        </div>
+        <div class="b-card b-flow b-wide">
+          <div class="flow">
+            <span class="f-step">a gente conversa</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step">olha sua operação</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step f-you">plano na sua mão</span>
+          </div>
+          <p>Sem compromisso de continuar com a gente depois.</p>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Comece por aqui</h3>
+          <p>O primeiro passo de menor risco.</p>
+          <a class="btn btn-light" href="${WHATS}" target="_blank" rel="noopener">Agendar meu diagnóstico</a>
+        </div>
       </div>
-      <div class="cta-row">${waBtn("Agendar meu diagnóstico")}</div>
     </div>`,
   },
 
-  /* 4 · WhatsApp com supervisão */
+  /* 4 · WhatsApp com supervisão — bento */
   "b1": {
     label: "Atendimento no WhatsApp",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">O serviço mais procurado</div>
-      <h2 class="display sm">Atendimento no WhatsApp que não te envergonha</h2>
-      <p class="g-text">IA que responde as perguntas repetidas, agenda e qualifica — e passa para um humano na hora certa, antes de inventar resposta.</p>
-      <ul class="check-list">
-        <li>Configurada com o <strong>tom de voz do seu negócio</strong>, não frases de robô.</li>
-        <li><strong>Regras claras de quando escalar</strong> para uma pessoa de verdade.</li>
-        <li>Testada antes de ir ao ar e <strong>acompanhada depois</strong> — ninguém liga e esquece.</li>
-      </ul>
-      <div class="cta-row">${waBtn("Quero isso no meu WhatsApp")}</div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">O serviço mais procurado</div>
+          <h2 class="display sm">Atendimento no WhatsApp que não te envergonha</h2>
+          <p class="g-text">Responde as perguntas repetidas, agenda e qualifica — <strong>sem inventar resposta</strong>.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.chat}</span>
+          <h3>Seu tom de voz</h3>
+          <p>Nada de frases de robô com o seu cliente.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.person}</span>
+          <h3>Escala na hora certa</h3>
+          <p>Regras claras de quando passar para uma pessoa.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.spark}</span>
+          <div>
+            <h3>Testada antes, acompanhada depois</h3>
+            <p>Configuramos, testamos e seguimos de olho — ninguém liga e esquece.</p>
+          </div>
+        </div>
+        <div class="b-card b-flow b-wide">
+          <div class="flow">
+            <span class="f-step">IA responde</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step">dúvida difícil?</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step f-you">pessoa assume</span>
+          </div>
+          <p>O cliente nunca fica preso num robô que não entende.</p>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Pare de perder cliente no vácuo</h3>
+          <a class="btn btn-light" href="${WHATS}" target="_blank" rel="noopener">Quero isso no meu WhatsApp</a>
+        </div>
+      </div>
     </div>`,
   },
 
-  /* 5 · Rotina no automático */
+  /* 5 · Rotina no automático — bento grid */
   "c-br": {
     label: "Rotina no automático",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Vendas e rotina</div>
-      <h2 class="display sm">Rotina no automático, decisão na sua mão</h2>
-      <p class="g-text">Cobrança, follow-up de orçamento, agendamento, organização de pedidos: a IA prepara tudo — <strong>você aprova antes de qualquer mensagem sair</strong> para o cliente.</p>
-      <div class="card-grid">
-        <div class="card"><h3>Cobrança educada</h3><p>Lembretes prontos para você revisar e enviar.</p></div>
-        <div class="card"><h3>Orçamento sem esquecer</h3><p>Follow-up automático de propostas paradas.</p></div>
-        <div class="card"><h3>Agenda organizada</h3><p>Marcação e confirmação sem vai-e-vem.</p></div>
-        <div class="card"><h3>Você no controle</h3><p>Nada vai para o cliente sem o seu ok.</p></div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">Vendas e rotina</div>
+          <h2 class="display sm">Rotina no automático, decisão na sua mão</h2>
+          <p class="g-text">A IA prepara tudo. <strong>Você aprova antes de qualquer mensagem sair</strong> para o cliente.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.bell}</span>
+          <h3>Cobrança educada</h3>
+          <p>Lembretes prontos para você revisar e enviar.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.doc}</span>
+          <h3>Orçamento sem esquecer</h3>
+          <p>Follow-up automático de propostas paradas.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.cal}</span>
+          <div>
+            <h3>Agenda organizada</h3>
+            <p>Marcação, confirmação e reagendamento sem vai-e-vem de mensagens.</p>
+          </div>
+        </div>
+        <div class="b-card b-flow b-wide">
+          <div class="flow">
+            <span class="f-step">IA prepara</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step f-you">você aprova</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step">cliente recebe</span>
+          </div>
+          <p>Nenhuma mensagem sai sem o seu ok.</p>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Você no controle</h3>
+          <p>Comece descobrindo o que vale automatizar no seu negócio.</p>
+          ${gotoBtn("b0", "Descobrir o que automatizar", "btn-light")}
+        </div>
       </div>
-      <div class="cta-row">${gotoBtn("b0", "Descobrir o que automatizar")}</div>
     </div>`,
   },
 
-  /* 6 · Custos + independência */
+  /* 6 · Custos + independência — bento */
   "c-bl": {
     label: "Gasto sob controle",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Sem susto na fatura</div>
-      <h2 class="display sm">Gasto sob controle, sem prisão a fornecedor</h2>
-      <ul class="check-list">
-        <li><strong>Orçamento mensal de IA em reais</strong>, com limite de gasto para não estourar.</li>
-        <li>Regra simples: usar sempre a <strong>ferramenta mais barata que resolve</strong>.</li>
-        <li><strong>Plano B pronto:</strong> se a plataforma dobrar de preço, seu processo sobrevive à troca.</li>
-      </ul>
-      <p class="turn">Sua operação não pode depender do humor de preço de uma plataforma.</p>
-      <div class="cta-row">${waBtn("Colocar meus gastos na régua")}</div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">Sem susto na fatura</div>
+          <h2 class="display sm">Gasto sob controle, sem prisão a fornecedor</h2>
+          <p class="g-text">Sua operação não pode depender do <strong>humor de preço</strong> de uma plataforma.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.coin}</span>
+          <h3>Orçamento em reais</h3>
+          <p>Valor mensal definido, com limite para não estourar.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.tagIco}</span>
+          <h3>A mais barata que resolve</h3>
+          <p>Regra simples para escolher ferramenta.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.swap}</span>
+          <div>
+            <h3>Plano B pronto</h3>
+            <p>Se a plataforma dobrar de preço, seu processo sobrevive à troca de fornecedor.</p>
+          </div>
+        </div>
+        <div class="b-card b-stat b-wide">
+          <span class="big">R$ 0</span>
+          <p>de surpresa na fatura. A meta é essa — e a gente configura os limites para garantir.</p>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Quanto você gasta hoje sem saber?</h3>
+          <a class="btn btn-light" href="${WHATS}" target="_blank" rel="noopener">Colocar meus gastos na régua</a>
+        </div>
+      </div>
     </div>`,
   },
 
-  /* 7 · LGPD */
+  /* 7 · LGPD — bento */
   "t0": {
     label: "Dados protegidos",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">LGPD sem complicação</div>
-      <h2 class="display sm">Dados do seu cliente protegidos</h2>
-      <p class="g-text">Proteção contra multa — e contra perder a confiança de quem compra de você.</p>
-      <div class="card-grid three">
-        <div class="card"><h3>Regras simples</h3><p>O que pode e o que nunca deve ser colado em ferramenta de IA.</p></div>
-        <div class="card"><h3>Política de uma página</h3><p>Para sua equipe entender e seguir, sem juridiquês.</p></div>
-        <div class="card"><h3>Checklist LGPD</h3><p>Os pontos essenciais para o tamanho do seu negócio.</p></div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">LGPD sem complicação</div>
+          <h2 class="display sm">Dados do seu cliente protegidos</h2>
+          <p class="g-text">Contra multa — e contra perder a <strong>confiança</strong> de quem compra de você.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.shield}</span>
+          <h3>Regras simples</h3>
+          <p>O que pode e o que nunca colar em ferramenta de IA.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.doc}</span>
+          <h3>Política de uma página</h3>
+          <p>Para a equipe seguir, sem juridiquês.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.spark}</span>
+          <div>
+            <h3>Checklist LGPD</h3>
+            <p>Os pontos essenciais no tamanho do seu negócio — nem mais, nem menos.</p>
+          </div>
+        </div>
+        <div class="b-card b-stat b-wide">
+          <span class="big">12%</span>
+          <p>das pequenas empresas se preocupam com segurança em IA. Quem se protege sai na frente.</p>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Durma tranquilo</h3>
+          <a class="btn btn-light" href="${WHATS}" target="_blank" rel="noopener">Proteger os dados dos meus clientes</a>
+        </div>
       </div>
-      <div class="cta-row">${waBtn("Proteger os dados dos meus clientes")}</div>
     </div>`,
   },
 
-  /* 8 · Capacitação */
+  /* 8 · Capacitação — bento */
   "t1": {
     label: "Treinamento do time",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Capacitação prática</div>
-      <h2 class="display sm">Seu time sabendo usar IA de verdade</h2>
-      <p class="g-text">Treinamento prático de meio dia — a equipe sai usando, não só assistindo palestra.</p>
-      <ul class="check-list">
-        <li><strong>Revisar antes de enviar</strong> — nada sai direto da IA para o cliente.</li>
-        <li><strong>Economizar créditos</strong> — tratar o uso de IA como dinheiro, porque é.</li>
-        <li><strong>Reconhecer invenção</strong> — saber quando a IA está inventando informação.</li>
-      </ul>
-      <div class="cta-row">${waBtn("Treinar minha equipe")}</div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">Capacitação prática</div>
+          <h2 class="display sm">Seu time sabendo usar IA de verdade</h2>
+          <p class="g-text">A equipe sai <strong>usando</strong>, não só assistindo palestra.</p>
+        </div>
+        <div class="b-card b-stat">
+          <span class="big">½ dia</span>
+          <p>de treinamento prático, na sua empresa.</p>
+        </div>
+        <div class="b-card">
+          <span class="b-ico">${ICONS.person}</span>
+          <h3>Revisar antes de enviar</h3>
+          <p>Nada sai direto da IA para o cliente.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.coin}</span>
+          <div>
+            <h3>Crédito de IA é dinheiro</h3>
+            <p>Usar bem, gastar menos — hábitos que aparecem na fatura no mês seguinte.</p>
+          </div>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.eye}</span>
+          <div>
+            <h3>Reconhecer quando a IA inventa</h3>
+            <p>Identificar informação inventada antes que o cliente perceba.</p>
+          </div>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Time preparado, IA útil</h3>
+          <a class="btn btn-light" href="${WHATS}" target="_blank" rel="noopener">Treinar minha equipe</a>
+        </div>
+      </div>
     </div>`,
   },
 
-  /* 9 · Método + quem somos */
+  /* 9 · Método + quem somos — bento */
   "c-tr": {
     label: "Como trabalhamos",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Como a gente trabalha (e quem somos)</div>
-      <h2 class="display sm">A IA faz. Uma pessoa confere. O cliente recebe.</h2>
-      <div class="steps">
-        <div class="step"><span class="n">1</span><h3>A IA faz</h3><p>Prepara respostas, mensagens e rotinas.</p></div>
-        <div class="step"><span class="n">2</span><h3>Uma pessoa confere</h3><p>Um humano no meio, antes de chegar ao cliente.</p></div>
-        <div class="step"><span class="n">3</span><h3>O cliente recebe</h3><p>Rápido, no seu tom, sem constrangimento.</p></div>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-intro">
+          <div class="eyebrow">Como a gente trabalha (e quem somos)</div>
+          <h2 class="display sm">A IA faz. Uma pessoa confere. O cliente recebe.</h2>
+          <p class="g-text">Um humano no meio de <strong>cada etapa automatizada</strong> — é o método, e é o nome da casa.</p>
+        </div>
+        <div class="b-card b-flow b-wide">
+          <div class="flow">
+            <span class="f-step">IA faz</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step f-you">pessoa confere</span>
+            <span class="f-arrow">→</span>
+            <span class="f-step">cliente recebe</span>
+          </div>
+          <p>Rápido, no seu tom, sem constrangimento.</p>
+        </div>
+        <div class="b-card b-stat b-wide">
+          <span class="big">20+</span>
+          <p>anos em tecnologia e experiência em grandes organizações.</p>
+        </div>
+        <div class="b-card b-wide">
+          <span class="b-ico">${ICONS.shield}</span>
+          <div>
+            <h3>Uso responsável de IA</h3>
+            <p>Especialização em fazer IA funcionar sem criar problema — para o cliente e para a lei.</p>
+          </div>
+        </div>
+        <div class="b-card b-accent b-wide">
+          <h3>Consultoria, não vendedor de chatbot</h3>
+          ${gotoBtn("r0", "Ver planos e contato", "btn-light")}
+        </div>
       </div>
-      <p class="g-text">Quem cuida: mais de <strong>20 anos em tecnologia</strong>, experiência em grandes organizações e especialização em <strong>uso responsável de IA</strong>. Consultoria, não vendedor de chatbot.</p>
-      <div class="cta-row">${gotoBtn("r0", "Ver planos")}</div>
     </div>`,
   },
 
-  /* 10 · Planos e contato */
+  /* 10 · Planos e contato — bento */
   "r0": {
     label: "Planos e contato",
     view: () => `
-    <div class="view sec">
-      <div class="eyebrow">Planos e contato</div>
-      <h2 class="display sm">Três jeitos de começar</h2>
-      <div class="card-grid three plans">
-        <div class="card plan"><h3>Diagnóstico</h3><p class="tag">pontual</p><p>Onde a IA cabe no seu negócio, quanto custa e por onde começar.</p></div>
-        <div class="card plan"><h3>Implantação</h3><p class="tag">projeto</p><p>Colocamos a automação para funcionar — configurada, testada, com supervisão.</p></div>
-        <div class="card plan"><h3>Acompanhamento</h3><p class="tag">mensal</p><p>Alguém de olho na sua IA e nos seus gastos, todo mês.</p></div>
-      </div>
-      <div class="cta-row">
-        ${waBtn("Conversar no WhatsApp")}
-        <a class="btn btn-ghost" href="mailto:contato@hitl.com.br">contato@hitl.com.br</a>
+    <div class="view sec bento-view">
+      <div class="bento">
+        <div class="b-card b-head">
+          <div>
+            <div class="eyebrow">Planos e contato</div>
+            <h2 class="display sm">Três jeitos de começar</h2>
+          </div>
+          <p class="g-text">Do primeiro passo pontual ao humano no meio como serviço mensal.</p>
+        </div>
+        <div class="b-card b-plan b-rows2">
+          <span class="tag">pontual</span>
+          <h3>Diagnóstico</h3>
+          <p>Onde a IA cabe no seu negócio, quanto custa por mês e por onde começar.</p>
+        </div>
+        <div class="b-card b-plan b-rows2">
+          <span class="tag">projeto</span>
+          <h3>Implantação</h3>
+          <p>Colocamos a automação para funcionar — configurada, testada, com supervisão.</p>
+        </div>
+        <div class="b-card b-plan b-rows2">
+          <span class="tag">mensal</span>
+          <h3>Acompanhamento</h3>
+          <p>Alguém de olho na sua IA e nos seus gastos, todo mês.</p>
+        </div>
+        <div class="b-card b-accent b-rows2">
+          <h3>Fale com a gente</h3>
+          <a class="btn btn-light" href="${WHATS}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="b-mail" href="mailto:contato@hitl.com.br">contato@hitl.com.br</a>
+        </div>
       </div>
     </div>`,
   },
