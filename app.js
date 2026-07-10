@@ -33,45 +33,197 @@ const panelContent = document.getElementById("panelContent");
 const tabsLayer = document.getElementById("tabsLayer");
 const brandMark = document.getElementById("brandMark");
 
-/* ---- content views ---- */
-function homeView() {
-  return `
-  <div class="view home">
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Aloha · Welcome back</div>
-        <h1 class="display">Find your island escape.</h1>
-      </div>
-      <div class="quick-actions">
-        <a href="#">Check-in</a>
-        <a href="#">My trips</a>
-        <a href="#">Flight status</a>
-      </div>
-      <div class="booking">
-        <div class="field"><span class="lbl">Trip</span><span class="val">Round trip</span></div>
-        <div class="field"><span class="lbl">From</span><span class="val">Honolulu</span></div>
-        <div class="field"><span class="lbl">To</span><span class="val">San Francisco</span></div>
-        <div class="field"><span class="lbl">Dates</span><span class="val">Jun 24 – Jul 02</span></div>
-        <div class="field"><span class="lbl">Guests</span><span class="val">1 adult</span></div>
-        <button class="go" aria-label="Search flights">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="hero-strip" data-cap="Nā Pali Coast · Kauaʻi" style="background-image:linear-gradient(120deg,rgba(8,40,30,.25),rgba(8,40,30,.05)),linear-gradient(135deg,#0f5132,#2bb673 55%,#7fe0a8)"></div>
-  </div>`;
-}
+/* ---- site content: humanintheloop.com.br --------------------
+   Consultoria de IA para PMEs. 10 seções mapeadas nos 10 botões
+   do anel; o botão em destaque (canto sup. direito) é o Início. */
 
-function genericView(n) {
-  return `
-  <div class="view generic">
-    <div>
-      <div class="eyebrow">Conteúdo do botão</div>
-      <h2 class="display">Botão ${n}</h2>
-      <p class="g-text">Esta área central exibe o conteúdo do botão destacado. A página inicial fica no botão em destaque do canto superior direito — os demais são botões genéricos por enquanto.</p>
-    </div>
-  </div>`;
-}
+const WHATS = "https://wa.me/5541999999999";
+const waBtn = (txt) => `<a class="btn btn-primary" href="${WHATS}" target="_blank" rel="noopener">${txt}</a>`;
+const gotoBtn = (id, txt, cls = "btn-primary") => `<button class="btn ${cls}" data-goto="${id}">${txt}</button>`;
+
+const SECTIONS = {
+  /* 1 · Início — hero (botão em destaque, canto superior esquerdo) */
+  "c-tl": {
+    label: "Início",
+    view: () => `
+    <div class="view home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Consultoria de IA para pequenas e médias empresas</div>
+          <h1 class="display">IA que trabalha para você, com gente de verdade cuidando dela.</h1>
+          <p class="lead">Automação sem robô falando besteira para o seu cliente — e sem surpresa na fatura no fim do mês.</p>
+        </div>
+        <div class="quick-actions">
+          <a data-goto="l0" href="#">Aconteceu com você?</a>
+          <a data-goto="t0" href="#">Como a gente trabalha</a>
+          <a data-goto="t1" href="#">Planos e contato</a>
+        </div>
+        <div class="cta-row">
+          ${gotoBtn("b0", "Fazer meu diagnóstico")}
+          <a class="btn btn-ghost" href="${WHATS}" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>`,
+  },
+
+  /* 2 · Isso já aconteceu com você? */
+  "l0": {
+    label: "Aconteceu com você?",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Isso já aconteceu com você?</div>
+      <h2 class="display sm">IA sozinha faz bobagem. Em qualquer negócio.</h2>
+      <ul class="pain-list">
+        <li>O chatbot respondeu <strong>errado para um cliente</strong> — e você ficou sabendo tarde demais.</li>
+        <li>Aquela assinatura de IA que <strong>ninguém usa</strong> desde a segunda semana, mas segue sendo cobrada.</li>
+        <li>A conta em dólar que <strong>veio maior do que o esperado</strong>, sem você saber o porquê.</li>
+        <li>A ferramenta que você testou com empolgação e <strong>abandonou</strong> porque não encaixou na rotina.</li>
+      </ul>
+      <p class="turn">O problema não é a IA. <strong>É deixar ela sozinha.</strong></p>
+      <div class="cta-row">${gotoBtn("b0", "Quero um diagnóstico")}</div>
+    </div>`,
+  },
+
+  /* 3 · Diagnóstico — porta de entrada */
+  "b0": {
+    label: "Diagnóstico de IA",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Por onde começar</div>
+      <h2 class="display sm">Diagnóstico de IA para o seu negócio</h2>
+      <p class="g-text">Preço fechado, prazo curto, resposta em linguagem simples. Você recebe:</p>
+      <div class="card-grid">
+        <div class="card"><h3>O que vale automatizar</h3><p>E o que não vale — no seu negócio, não no do vizinho.</p></div>
+        <div class="card"><h3>Quanto custa por mês</h3><p>Em reais, sem letra miúda nem conversão surpresa.</p></div>
+        <div class="card"><h3>O que sua equipe já usa</h3><p>Um mapa das IAs que o time usa por conta própria.</p></div>
+        <div class="card"><h3>O que você já paga sem saber</h3><p>A IA embutida nos programas que a empresa já assina.</p></div>
+      </div>
+      <div class="cta-row">${waBtn("Agendar meu diagnóstico")}</div>
+    </div>`,
+  },
+
+  /* 4 · WhatsApp com supervisão */
+  "b1": {
+    label: "Atendimento no WhatsApp",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">O serviço mais procurado</div>
+      <h2 class="display sm">Atendimento no WhatsApp que não te envergonha</h2>
+      <p class="g-text">IA que responde as perguntas repetidas, agenda e qualifica — e passa para um humano na hora certa, antes de inventar resposta.</p>
+      <ul class="check-list">
+        <li>Configurada com o <strong>tom de voz do seu negócio</strong>, não frases de robô.</li>
+        <li><strong>Regras claras de quando escalar</strong> para uma pessoa de verdade.</li>
+        <li>Testada antes de ir ao ar e <strong>acompanhada depois</strong> — ninguém liga e esquece.</li>
+      </ul>
+      <div class="cta-row">${waBtn("Quero isso no meu WhatsApp")}</div>
+    </div>`,
+  },
+
+  /* 5 · Rotina no automático */
+  "c-br": {
+    label: "Rotina no automático",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Vendas e rotina</div>
+      <h2 class="display sm">Rotina no automático, decisão na sua mão</h2>
+      <p class="g-text">Cobrança, follow-up de orçamento, agendamento, organização de pedidos: a IA prepara tudo — <strong>você aprova antes de qualquer mensagem sair</strong> para o cliente.</p>
+      <div class="card-grid">
+        <div class="card"><h3>Cobrança educada</h3><p>Lembretes prontos para você revisar e enviar.</p></div>
+        <div class="card"><h3>Orçamento sem esquecer</h3><p>Follow-up automático de propostas paradas.</p></div>
+        <div class="card"><h3>Agenda organizada</h3><p>Marcação e confirmação sem vai-e-vem.</p></div>
+        <div class="card"><h3>Você no controle</h3><p>Nada vai para o cliente sem o seu ok.</p></div>
+      </div>
+      <div class="cta-row">${gotoBtn("b0", "Descobrir o que automatizar")}</div>
+    </div>`,
+  },
+
+  /* 6 · Custos + independência */
+  "c-bl": {
+    label: "Gasto sob controle",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Sem susto na fatura</div>
+      <h2 class="display sm">Gasto sob controle, sem prisão a fornecedor</h2>
+      <ul class="check-list">
+        <li><strong>Orçamento mensal de IA em reais</strong>, com limite de gasto para não estourar.</li>
+        <li>Regra simples: usar sempre a <strong>ferramenta mais barata que resolve</strong>.</li>
+        <li><strong>Plano B pronto:</strong> se a plataforma dobrar de preço, seu processo sobrevive à troca.</li>
+      </ul>
+      <p class="turn">Sua operação não pode depender do humor de preço de uma plataforma.</p>
+      <div class="cta-row">${waBtn("Colocar meus gastos na régua")}</div>
+    </div>`,
+  },
+
+  /* 7 · LGPD */
+  "t0": {
+    label: "Dados protegidos",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">LGPD sem complicação</div>
+      <h2 class="display sm">Dados do seu cliente protegidos</h2>
+      <p class="g-text">Proteção contra multa — e contra perder a confiança de quem compra de você.</p>
+      <div class="card-grid three">
+        <div class="card"><h3>Regras simples</h3><p>O que pode e o que nunca deve ser colado em ferramenta de IA.</p></div>
+        <div class="card"><h3>Política de uma página</h3><p>Para sua equipe entender e seguir, sem juridiquês.</p></div>
+        <div class="card"><h3>Checklist LGPD</h3><p>Os pontos essenciais para o tamanho do seu negócio.</p></div>
+      </div>
+      <div class="cta-row">${waBtn("Proteger os dados dos meus clientes")}</div>
+    </div>`,
+  },
+
+  /* 8 · Capacitação */
+  "t1": {
+    label: "Treinamento do time",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Capacitação prática</div>
+      <h2 class="display sm">Seu time sabendo usar IA de verdade</h2>
+      <p class="g-text">Treinamento prático de meio dia — a equipe sai usando, não só assistindo palestra.</p>
+      <ul class="check-list">
+        <li><strong>Revisar antes de enviar</strong> — nada sai direto da IA para o cliente.</li>
+        <li><strong>Economizar créditos</strong> — tratar o uso de IA como dinheiro, porque é.</li>
+        <li><strong>Reconhecer invenção</strong> — saber quando a IA está inventando informação.</li>
+      </ul>
+      <div class="cta-row">${waBtn("Treinar minha equipe")}</div>
+    </div>`,
+  },
+
+  /* 9 · Método + quem somos */
+  "c-tr": {
+    label: "Como trabalhamos",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Como a gente trabalha (e quem somos)</div>
+      <h2 class="display sm">A IA faz. Uma pessoa confere. O cliente recebe.</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>A IA faz</h3><p>Prepara respostas, mensagens e rotinas.</p></div>
+        <div class="step"><span class="n">2</span><h3>Uma pessoa confere</h3><p>Um humano no meio, antes de chegar ao cliente.</p></div>
+        <div class="step"><span class="n">3</span><h3>O cliente recebe</h3><p>Rápido, no seu tom, sem constrangimento.</p></div>
+      </div>
+      <p class="g-text">Quem cuida: mais de <strong>20 anos em tecnologia</strong>, experiência em grandes organizações e especialização em <strong>uso responsável de IA</strong>. Consultoria, não vendedor de chatbot.</p>
+      <div class="cta-row">${gotoBtn("r0", "Ver planos")}</div>
+    </div>`,
+  },
+
+  /* 10 · Planos e contato */
+  "r0": {
+    label: "Planos e contato",
+    view: () => `
+    <div class="view sec">
+      <div class="eyebrow">Planos e contato</div>
+      <h2 class="display sm">Três jeitos de começar</h2>
+      <div class="card-grid three plans">
+        <div class="card plan"><h3>Diagnóstico</h3><p class="tag">pontual</p><p>Onde a IA cabe no seu negócio, quanto custa e por onde começar.</p></div>
+        <div class="card plan"><h3>Implantação</h3><p class="tag">projeto</p><p>Colocamos a automação para funcionar — configurada, testada, com supervisão.</p></div>
+        <div class="card plan"><h3>Acompanhamento</h3><p class="tag">mensal</p><p>Alguém de olho na sua IA e nos seus gastos, todo mês.</p></div>
+      </div>
+      <div class="cta-row">
+        ${waBtn("Conversar no WhatsApp")}
+        <a class="btn btn-ghost" href="mailto:contato@hitl.com.br">contato@hitl.com.br</a>
+      </div>
+    </div>`,
+  },
+};
 
 /* ---- button definitions (fixed positions around the ring) ---- */
 function buildButtonDefs() {
@@ -155,7 +307,7 @@ const ORDER = ["c-tl", "t0", "t1", "c-tr", "r0", "c-br", "b1", "b0", "c-bl", "l0
 const numOf = {};
 ORDER.forEach((id, i) => { numOf[id] = i + 1; });
 
-const HOME_ID = "c-tr";   // highlighted by default → shows the homepage
+const HOME_ID = "c-tl";   // highlighted by default → shows the homepage
 let active = HOME_ID;
 
 /* ---- render ring ---- */
@@ -194,7 +346,7 @@ function renderRing() {
       const tp = document.createElementNS("http://www.w3.org/2000/svg", "textPath");
       tp.setAttribute("href", `#${pathId}`);
       tp.setAttribute("startOffset", "50%");
-      tp.textContent = `Botão ${n}`;
+      tp.textContent = SECTIONS[d.id].label;
       t.appendChild(tp);
       t.addEventListener("click", () => activate(d.id));
       svg.appendChild(t);
@@ -203,7 +355,7 @@ function renderRing() {
       btn.className = "ring-btn" + (d.orient === "v" ? " v " + d.side : "") + (d.id === active ? " is-active" : "");
       btn.style.cssText = d.style;
       btn.dataset.id = d.id;
-      btn.innerHTML = `<span class="blabel">Botão ${n}</span>`;
+      btn.innerHTML = `<span class="blabel">${SECTIONS[d.id].label}</span>`;
       btn.addEventListener("click", () => activate(d.id));
       tabsLayer.appendChild(btn);
     }
@@ -215,17 +367,25 @@ function setContent(id) {
   // every view currently in the panel must go — capture them all so rapid
   // clicks don't leave stale views stacked behind the new one
   const prevs = [...panelContent.querySelectorAll(".view")];
-  const html = id === HOME_ID ? homeView() : genericView(numOf[id]);
+  const html = SECTIONS[id].view();
   panelContent.insertAdjacentHTML("beforeend", html);
   const next = panelContent.lastElementChild;
   next.offsetWidth; // reflow
-  requestAnimationFrame(() => {
+  // rAF gives the browser a painted "from" frame for the transition, but it
+  // never fires in background tabs — the timeout fallback guarantees the view
+  // still activates there.
+  let done = false;
+  const show = () => {
+    if (done) return;
+    done = true;
     next.classList.add("is-active");
     prevs.forEach(prev => {
       prev.classList.remove("is-active");
       setTimeout(() => prev.remove(), 520);
     });
-  });
+  };
+  requestAnimationFrame(show);
+  setTimeout(show, 80);
 }
 
 function setActiveHighlight(id) {
@@ -254,6 +414,14 @@ stage.style.width = W + "px";
 stage.style.height = H + "px";
 brandMark.style.fontSize = "14px";
 brandMark.textContent = "✦";
+
+// internal navigation: any element with data-goto activates that section
+panelContent.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-goto]");
+  if (!el) return;
+  e.preventDefault();
+  activate(el.dataset.goto);
+});
 
 renderRing();
 setContent(active);
